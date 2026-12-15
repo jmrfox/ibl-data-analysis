@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "bwm-explorer",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": ["run", "marimo", "edit", "notebooks/bwm_explorer.py", "--headless", "--no-token", "--port", "2718"],
+      "port": 2718
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[project]
+name = "ibl-data-analysis"
+version = "0.1.0"
+description = "View and analyse IBL data from DANDI (Brain Wide Map, 000409) with fastplotlib and marimo"
+readme = "README.md"
+authors = [
+    { name = "Jordan M. R. Fox", email = "jordanmrfox@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anywidget>=0.11.0",
+    "fastplotlib[imgui,notebook]>=0.7.0",
+    "h5py>=3.16.0",
+    "marimo>=0.26.1",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pynwb>=4.2.0",
+    "scipy>=1.18.1",
+]
+
+[project.scripts]
+ibl-data-analysis = "ibl_data_analysis:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint.per-file-ignores]
+# marimo cells end with a bare expression (the cell's output) and an explicit return
+"notebooks/*.py" = ["B018", "PLR1711"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
